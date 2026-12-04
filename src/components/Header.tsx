@@ -6,8 +6,8 @@ import Logo from "@/assets/Logo.svg";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import ServicesMegaMenu from "@/components/ServicesMegaMenu";
-import type { NavItem, SiteNavigation } from "@/lib/navigation";
-import { defaultSiteNavigation, getMegaMenuFromNavItem, navItemHasMegaMenu, normalizeHexColor } from "@/lib/navigation";
+import type { NavItem, SiteNavigation } from "@/lib/navigationShared";
+import { defaultSiteNavigation, getMegaMenuFromNavItem, navItemHasMegaMenu, normalizeHexColor } from "@/lib/navigationShared";
 
 type HeaderProps = {
   navigation?: SiteNavigation;

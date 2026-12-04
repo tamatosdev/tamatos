@@ -1,3 +1,6 @@
+// Serve a cached page and refresh it from Sanity at most once a minute.
+export const revalidate = 60;
+
 import Image from "next/image";
 import Link from "next/link";
 import footerShade1 from "@/assets/footer-shade1.webp";

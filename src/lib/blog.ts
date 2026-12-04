@@ -1,6 +1,7 @@
 import type { PortableTextBlock } from "@portabletext/types";
 import type { SeoData } from "@/lib/seo";
 import { sanityClient } from "@/sanity/lib/client";
+import { getExcerpt, getReadingTime } from "@/lib/blogFormat";
 import {
   postBySlugQuery,
   postsQuery,
@@ -155,41 +156,6 @@ export async function getNextPost(currentSlug: string): Promise<BlogPost | null>
   return posts[index + 1] ?? posts[0] ?? null;
 }
 
-export function formatDate(dateStr: string) {
-  const d = new Date(dateStr);
-  const day = d.getDate();
-  const month = d.toLocaleString("en-GB", { month: "long" });
-  const year = d.getFullYear();
-  const suffix =
-    day % 10 === 1 && day !== 11
-      ? "st"
-      : day % 10 === 2 && day !== 12
-        ? "nd"
-        : day % 10 === 3 && day !== 13
-          ? "rd"
-          : "th";
-  return `${day}${suffix} ${month} ${year}`;
-}
-
-export function formatDateNumeric(dateStr: string) {
-  const d = new Date(dateStr);
-  const day = String(d.getDate()).padStart(2, "0");
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const year = d.getFullYear();
-  return `${day}.${month}.${year}`;
-}
-
-export function getReadingTime(text: string) {
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
-  const mins = Math.max(1, Math.round(words / 200));
-  return `${String(mins).padStart(2, "0")} Mins Read`;
-}
-
-export function getExcerpt(text: string, maxLen = 200) {
-  const normalized = text.replace(/\s+/g, " ").trim();
-  return normalized.length > maxLen ? normalized.slice(0, maxLen).trimEnd() + "…" : normalized;
-}
-
 export function getPostReadingTime(post: BlogPost) {
   const text = post.contentText || post.excerpt || "";
   return text ? getReadingTime(text) : "03 Mins Read";
@@ -200,3 +166,5 @@ export function getPostExcerpt(post: BlogPost, maxLen = 200) {
   if (post.contentText) return getExcerpt(post.contentText, maxLen);
   return "";
 }
+
+export { formatDate, formatDateNumeric, getExcerpt, getReadingTime } from "@/lib/blogFormat";

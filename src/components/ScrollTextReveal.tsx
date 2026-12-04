@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import type { ScrollRevealData } from "@/lib/home";
-import { scrollRevealHighlightsToMap } from "@/lib/home";
+import { scrollRevealHighlightsToMap } from "@/lib/scrollReveal";
 
 export default function ScrollTextReveal({
   data,

@@ -68,18 +68,17 @@ export default function TeamOrbits({ members }: { members?: TeamMemberData[] }) 
     return cmsMembers.length ? cmsMembers : defaultTeamMembers;
   }, [members]);
 
+  const containerRef = useRef<HTMLDivElement>(null);
   const avatarRefs = useRef<(HTMLDivElement | null)[]>([]);
   const timeRef = useRef(0);
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
-    let mounted = true;
-    let last = performance.now();
+    let last = 0;
 
     const tick = (now: number) => {
-      if (!mounted) return;
-
-      const dt = (now - last) / 16.67;
+      // Clamp the step so a long pause doesn't make the orbit jump.
+      const dt = last ? Math.min((now - last) / 16.67, 4) : 1;
       last = now;
       timeRef.current += dt;
 
@@ -92,24 +91,36 @@ export default function TeamOrbits({ members }: { members?: TeamMemberData[] }) 
       rafRef.current = requestAnimationFrame(tick);
     };
 
+    const stop = () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    };
+
     teamMembers.forEach((member, i) => {
       const el = avatarRefs.current[i];
       if (!el) return;
-      el.style.transform = getOrbitTransform(member, 0);
+      el.style.transform = getOrbitTransform(member, timeRef.current);
     });
 
-    rafRef.current = requestAnimationFrame(tick);
+    // Only spin while the orbit is on screen; it sits far down the page.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && rafRef.current === null) {
+        last = 0;
+        rafRef.current = requestAnimationFrame(tick);
+      } else if (!entry.isIntersecting) {
+        stop();
+      }
+    });
+    if (containerRef.current) observer.observe(containerRef.current);
 
     return () => {
-      mounted = false;
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-      }
+      observer.disconnect();
+      stop();
     };
   }, [teamMembers]);
 
   return (
-    <div className="relative team-orbit" style={{ width: W, height: H }}>
+    <div ref={containerRef} className="relative team-orbit" style={{ width: W, height: H }}>
       <svg
         className="absolute inset-0 pointer-events-none"
         width={W}

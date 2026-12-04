@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { BlogListItem } from "@/lib/blog";
-import { formatDateNumeric } from "@/lib/blog";
+import { formatDateNumeric } from "@/lib/blogFormat";
 
 const PAGE_SIZE = 9;
 

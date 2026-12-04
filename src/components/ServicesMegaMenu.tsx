@@ -4,8 +4,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useMemo, useState } from 'react'
 import MenuArrow from '@/assets/menu-arrow.svg'
-import type { MegaMenu, MegaMenuCategory } from '@/lib/navigation'
-import { normalizeHexColor } from '@/lib/navigation'
+import type { MegaMenu, MegaMenuCategory } from '@/lib/navigationShared'
+import { normalizeHexColor } from '@/lib/navigationShared'
 
 type ServicesMegaMenuProps = {
   megaMenu: MegaMenu

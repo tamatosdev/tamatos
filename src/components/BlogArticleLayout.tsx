@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { BlogHeading } from "@/lib/blogHeadings";
-import { formatDateNumeric } from "@/lib/blog";
+import { formatDateNumeric } from "@/lib/blogFormat";
 import SummarizeButtons from "@/components/SummarizeButtons";
 import BlogAuthorProfile from "@/components/BlogAuthorProfile";
 

@@ -1,4 +1,4 @@
-import { defineQuery } from "next-sanity";
+import { defineQuery } from "groq";
 import { sanityClient } from "@/sanity/lib/client";
 import type { SeoData } from "@/lib/seo";
 

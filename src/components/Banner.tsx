@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import BannerGradient from "@/assets/banner-gradient.webp";
 import BgGrid from "@/assets/bg-grid.png";
 import GridMobile from "@/assets/grid-mobile.png";
@@ -39,19 +38,8 @@ const defaultMobilePills: { label: string; top?: string; bottom?: string; left?:
   { label: "Web & App Dev", bottom: "7%", left: "-1%" },
 ];
 
-const heroFadeUp = {
-  hidden: { opacity: 0, y: 48 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const heroTransition = {
-  duration: 0.9,
-  ease: [0.22, 1, 0.36, 1] as const,
-};
-
 export default function Banner({ data }: { data?: HeroData }) {
   const pillsRef = useRef<HTMLDivElement>(null);
-  const [isReady, setIsReady] = useState(false);
 
   const leftPills = data?.leftPills?.length ? data.leftPills : defaultLeftPills;
   const rightPills = data?.rightPills?.length ? data.rightPills : defaultRightPills;
@@ -66,12 +54,6 @@ export default function Banner({ data }: { data?: HeroData }) {
   const ctaHref = data?.cta?.href ?? "https://calendly.com/nabeeldanishrafiq/tamatos";
   const secondaryCtaLabel = data?.secondaryCta?.label ?? "See Our Work";
   const secondaryCtaHref = data?.secondaryCta?.href ?? "/work";
-
-  useEffect(() => {
-    // Start on next frame so first paint / LCP aren't blocked by a long delay.
-    const timer = window.requestAnimationFrame(() => setIsReady(true));
-    return () => window.cancelAnimationFrame(timer);
-  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -117,10 +99,22 @@ export default function Banner({ data }: { data?: HeroData }) {
       ))}
 
       <div className="banner-hero-content relative z-10 text-left lg:text-center pt-36 lg:pt-28 w-full max-w-[860px] xl:max-w-[1100px] 2xl:max-w-[1500px] mx-auto px-4">
-        <Image src={BgGrid} alt="" fill className="hidden lg:block object-fill pointer-events-none" />
+        {/* The grids are the hero's largest paint and only ~5KB together: load both straight away,
+            skipping lazy loading and the image optimizer round trip. */}
+        <Image
+          src={BgGrid}
+          alt=""
+          fill
+          loading="eager"
+          unoptimized
+          className="hidden lg:block object-fill pointer-events-none"
+        />
         <Image
           src={GridMobile}
           alt=""
+          loading="eager"
+          fetchPriority="high"
+          unoptimized
           className="block lg:hidden absolute left-0 right-0 w-full h-auto pointer-events-none object-contain"
           style={{ top: "20%" }}
         />
@@ -167,20 +161,14 @@ export default function Banner({ data }: { data?: HeroData }) {
         ))}
         </div>
 
-        <motion.h1
-          initial={heroFadeUp.hidden}
-          animate={isReady ? heroFadeUp.visible : heroFadeUp.hidden}
-          transition={heroTransition}
-          className="banner-hero-title relative text-[39.11px] font-normal leading-[1.1] tracking-[-0.05em] text-white sm:text-[44.44px] md:text-[56.89px] lg:text-[64px] xl:text-[74.67px] min-[1440px]:!text-[54px] 2xl:!text-[85.33px]"
+        {/* CSS slide-up (not framer-motion) so the heading shows without waiting for JavaScript. */}
+        <h1
+          className="banner-hero-slide-up banner-hero-title relative text-[39.11px] font-normal leading-[1.1] tracking-[-0.05em] text-white sm:text-[44.44px] md:text-[56.89px] lg:text-[64px] xl:text-[74.67px] min-[1440px]:!text-[54px] 2xl:!text-[85.33px]"
         >
           <HeroHeadline />
-        </motion.h1>
+        </h1>
 
-        <motion.div
-          initial={heroFadeUp.hidden}
-          animate={isReady ? heroFadeUp.visible : heroFadeUp.hidden}
-          transition={{ ...heroTransition, delay: 0.2 }}
-          className="relative mt-8 sm:mt-12 flex flex-wrap items-center justify-start lg:justify-center gap-6 sm:gap-8"
+        <div className="banner-hero-slide-up-delay relative mt-8 sm:mt-12 flex flex-wrap items-center justify-start lg:justify-center gap-6 sm:gap-8"
         >
           <Link
             href={ctaHref}
@@ -206,7 +194,7 @@ export default function Banner({ data }: { data?: HeroData }) {
             {secondaryCtaLabel}
             <Image src={OrangeArrow} alt="" width={20} height={16} className="h-4 w-5" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

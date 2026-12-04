@@ -24,6 +24,12 @@ export default function LenisProvider({
       return;
     }
 
+    // Touch scrolling stays native (syncTouch is off), so on phones Lenis would only
+    // run an idle frame loop. Skip it there.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
+
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

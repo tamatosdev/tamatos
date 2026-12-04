@@ -8,7 +8,7 @@ import {
   getPortfolioCardTags,
   type PortfolioItem,
   type PortfolioTag,
-} from "@/lib/portfolio";
+} from "@/lib/portfolioShared";
 
 const HOVER_SLIDE_INTERVAL_MS = 900;
 
