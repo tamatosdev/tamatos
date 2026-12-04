@@ -7,7 +7,7 @@ import CtaSection2 from "@/components/CtaSection2";
 import BlogListing from "@/components/BlogListing";
 import JsonLd from "@/components/JsonLd";
 import blogShade from "@/assets/blog-shade.webp";
-import { getPosts } from "@/lib/blog";
+import { getPosts, toBlogListItem } from "@/lib/blog";
 import { getPageSeo } from "@/lib/pageSeo";
 import { buildJsonLd, buildPageMetadata, mergeSeo } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -110,7 +110,7 @@ export default async function BlogPage() {
           </div>
         </section>
 
-        <BlogListing posts={posts} />
+        <BlogListing posts={posts.map(toBlogListItem)} />
 
         <CtaSection2 />
       </main>

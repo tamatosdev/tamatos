@@ -14,6 +14,8 @@ export default function DesignHeroSection({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={leftShade.src}
+        width={1036}
+        height={972}
         alt=""
         className="pointer-events-none absolute left-0 bottom-0 z-0 max-w-none select-none"
         aria-hidden

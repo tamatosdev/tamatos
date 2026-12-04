@@ -28,6 +28,24 @@ export type BlogPost = {
   seo?: SeoData;
 };
 
+/** Only what a listing card shows: post bodies stay on the server instead of riding in the page payload. */
+export type BlogListItem = Pick<
+  BlogPost,
+  "id" | "title" | "slug" | "date" | "categories" | "featuredImage" | "authorGroup"
+>;
+
+export function toBlogListItem(post: BlogPost): BlogListItem {
+  return {
+    id: post.id,
+    title: post.title,
+    slug: post.slug,
+    date: post.date,
+    categories: post.categories,
+    featuredImage: post.featuredImage,
+    authorGroup: post.authorGroup,
+  };
+}
+
 type SanityPost = {
   _id: string;
   title: string;

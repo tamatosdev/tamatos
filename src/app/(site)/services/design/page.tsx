@@ -74,6 +74,8 @@ export default async function DesignPage() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={servicesShade.src}
+        width={1920}
+        height={3000}
         alt=""
         className="pointer-events-none absolute right-0 top-0 z-0 max-w-none select-none object-right-top"
         aria-hidden

@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Put the (small, Tailwind) CSS in the HTML so first paint doesn't wait on a stylesheet request.
+    inlineCss: true,
+  },
   images: {
     remotePatterns: [
       {
@@ -25,18 +29,9 @@ const nextConfig: NextConfig = {
 
     // Dev chunk names aren't content-hashed, so long-lived caching serves stale code.
     if (process.env.NODE_ENV !== "production") return [securityHeaders];
+    // When two rules set the same header the last one wins, so the hashed-asset rule goes last.
     return [
       securityHeaders,
-      {
-        // Immutable hashed build assets — safe to cache long-term.
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
       {
         source: "/_next/image",
         headers: [
@@ -47,11 +42,22 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/:path(.*)\\.(ico|png|jpg|jpeg|gif|webp|avif|svg|woff2|mp4)",
+        // Files from /public (not content-hashed): a day, refreshed in the background.
+        source: "/:path((?!_next/).*)\\.(ico|png|jpg|jpeg|gif|webp|avif|svg|woff2|mp4)",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        // Immutable hashed build assets (JS, CSS, imported images, fonts) — safe to cache for a year.
+        source: "/_next/static/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },

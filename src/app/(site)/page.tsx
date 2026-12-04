@@ -97,8 +97,6 @@ export default async function Home() {
           <Image
             src={shade1}
             alt=""
-            width={749}
-            height={1961}
             className="block lg:hidden absolute pointer-events-none select-none w-48 opacity-90"
             style={{ left: 0, bottom: 0, zIndex: 0 }}
           />
@@ -109,16 +107,13 @@ export default async function Home() {
           <Image
             src={shade2}
             alt=""
-            width={893}
-            height={1961}
             className="block lg:hidden absolute pointer-events-none select-none w-52 opacity-100"
             style={{ right: 0, bottom: "5%", zIndex: 0 }}
           />
           <Image
+            // No width/height override: the real portrait size reserves the right space, so it can't shift the layout.
             src={shade1}
             alt=""
-            width={800}
-            height={400}
             className="hidden lg:block absolute pointer-events-none select-none w-200 opacity-100"
             style={{ left: 0, bottom: "0%", zIndex: 0 }}
           />
@@ -195,8 +190,6 @@ export default async function Home() {
           <Image
             src={shade2}
             alt=""
-            width={800}
-            height={400}
             className="hidden lg:block absolute pointer-events-none select-none w-200 opacity-100"
             style={{ right: 0, top: "-100%", zIndex: 0 }}
           />

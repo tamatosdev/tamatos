@@ -2,13 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import type { BlogPost } from "@/lib/blog";
+import type { BlogListItem } from "@/lib/blog";
 import { formatDateNumeric } from "@/lib/blog";
 
 const PAGE_SIZE = 9;
 
 type Props = {
-  posts: BlogPost[];
+  posts: BlogListItem[];
 };
 
 export default function BlogListing({ posts }: Props) {

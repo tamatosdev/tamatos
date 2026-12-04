@@ -40,8 +40,7 @@ export default function LogoMarquee({ data }: { data?: LogoMarqueeData }) {
             <Image
               src={logo.src}
               alt={logo.alt}
-              height={40}
-              width={160}
+              // Intrinsic size comes from the static import, so the box keeps each logo's real ratio.
               className="h-8 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity duration-300 md:h-10"
             />
           </div>
