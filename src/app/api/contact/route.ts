@@ -1,5 +1,85 @@
+import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
+
+type OutgoingEmail = {
+  to: string;
+  replyTo: string;
+  subject: string;
+  html: string;
+  attachments?: { filename: string; content: Buffer }[];
+};
+
+type SendResult = { id: string | null } | { error: string };
+
+const FROM_NAME = "Tamatos Contact Form";
+
+/** SMTP (e.g. Microsoft 365) when SMTP_* is set on the server. */
+function smtpSettings() {
+  const host = process.env.SMTP_HOST?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  if (!host || !user || !pass) return null;
+
+  const port = Number(process.env.SMTP_PORT?.trim() || 587);
+  // 465 is implicit TLS; 587 (Office 365) upgrades with STARTTLS.
+  const secure = process.env.SMTP_SECURE?.trim()
+    ? process.env.SMTP_SECURE.trim() === "true"
+    : port === 465;
+  // Microsoft 365 only lets the signed-in mailbox be the sender.
+  const from = process.env.SMTP_FROM?.trim() || user;
+
+  return { host, port, secure, user, pass, from };
+}
+
+async function sendWithSmtp(
+  settings: NonNullable<ReturnType<typeof smtpSettings>>,
+  email: OutgoingEmail
+): Promise<SendResult> {
+  const transporter = nodemailer.createTransport({
+    host: settings.host,
+    port: settings.port,
+    secure: settings.secure,
+    requireTLS: !settings.secure,
+    auth: { user: settings.user, pass: settings.pass },
+  });
+
+  try {
+    const info = await transporter.sendMail({
+      from: { name: FROM_NAME, address: settings.from },
+      ...email,
+    });
+    return { id: info.messageId ?? null };
+  } catch (error) {
+    console.error("SMTP send error:", error);
+    const code = (error as { code?: string }).code;
+    return {
+      error:
+        code === "EAUTH"
+          ? "SMTP login failed. Check SMTP_USER / SMTP_PASS and that Authenticated SMTP is enabled for the mailbox."
+          : "Could not send the message through the mail server.",
+    };
+  }
+}
+
+async function sendWithResend(apiKey: string, email: OutgoingEmail): Promise<SendResult> {
+  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || "onboarding@resend.dev";
+  const resend = new Resend(apiKey);
+  const { data, error } = await resend.emails.send({
+    from: `${FROM_NAME} <${fromEmail}>`,
+    ...email,
+  });
+
+  if (error) {
+    console.error("Resend API error:", error);
+    return {
+      error:
+        error.message ||
+        "Email provider rejected the message. Check RESEND_FROM_EMAIL domain verification.",
+    };
+  }
+  return { id: data?.id ?? null };
+}
 
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const ACCEPTED_EXTENSIONS = [".pdf", ".doc", ".docx", ".ppt", ".pptx"];
@@ -46,13 +126,16 @@ async function parseBody(request: Request): Promise<{
 
 export async function POST(request: Request) {
   try {
+    const smtp = smtpSettings();
     const apiKey = process.env.RESEND_API_KEY?.trim();
-    const recipient = process.env.RESEND_TO_EMAIL?.trim() || "hello@tamatos.com";
-    const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || "onboarding@resend.dev";
+    const recipient =
+      process.env.CONTACT_TO_EMAIL?.trim() ||
+      process.env.RESEND_TO_EMAIL?.trim() ||
+      "hello@tamatos.com";
 
-    if (!apiKey) {
+    if (!smtp && !apiKey) {
       return NextResponse.json(
-        { error: "Missing RESEND_API_KEY on the server." },
+        { error: "No email sender configured. Set SMTP_* (or RESEND_API_KEY) on the server." },
         { status: 500 }
       );
     }
@@ -83,8 +166,6 @@ export async function POST(request: Request) {
 
     const subject = type === "project" ? "New Project Inquiry" : "New Query";
     const html = generateHtml(payload, file?.name);
-    const fromName = "Tamatos Contact Form";
-    const from = `${fromName} <${fromEmail}>`;
 
     const attachments =
       file && file.size > 0
@@ -96,29 +177,15 @@ export async function POST(request: Request) {
           ]
         : undefined;
 
-    const resend = new Resend(apiKey);
-    const { data, error } = await resend.emails.send({
-      from,
-      to: recipient,
-      replyTo: replyEmail,
-      subject,
-      html,
-      attachments,
-    });
+    const email: OutgoingEmail = { to: recipient, replyTo: replyEmail, subject, html, attachments };
+    // SMTP wins when configured; Resend stays as the fallback.
+    const result = smtp ? await sendWithSmtp(smtp, email) : await sendWithResend(apiKey!, email);
 
-    if (error) {
-      console.error("Resend API error:", error);
-      return NextResponse.json(
-        {
-          error:
-            error.message ||
-            "Email provider rejected the message. Check RESEND_FROM_EMAIL domain verification.",
-        },
-        { status: 502 }
-      );
+    if ("error" in result) {
+      return NextResponse.json({ error: result.error }, { status: 502 });
     }
 
-    return NextResponse.json({ success: true, id: data?.id ?? null });
+    return NextResponse.json({ success: true, id: result.id });
   } catch (error) {
     console.error("Contact API error:", error);
     const message =
