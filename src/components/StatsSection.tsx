@@ -22,6 +22,9 @@ type StatPill = {
   mobile: { left: string; top: string };
 };
 
+/** Pills render this much larger than their source images. */
+const PILL_SCALE = 1.35;
+
 type DefaultStat = {
   value: string;
   before: string;
@@ -85,13 +88,15 @@ function renderDescription(
     .replace(/Projects Launched Across Multiple Markets/i, "Projects Launched across multiple markets")
     .replace(/Multiple Markets/g, "multiple markets");
 
+  // Every description sits on two lines: the second starts at the italic phrase.
   if (normalized) {
     const italic = fallback.italic;
     const idx = normalized.indexOf(italic);
     if (idx >= 0) {
       return (
         <>
-          {normalized.slice(0, idx)}
+          {normalized.slice(0, idx).trimEnd()}
+          <br />
           <em className="italic text-white/70">{italic}</em>
           {normalized.slice(idx + italic.length)}
         </>
@@ -102,7 +107,8 @@ function renderDescription(
 
   return (
     <>
-      {fallback.before}
+      {fallback.before.trimEnd()}
+      <br />
       <em className="italic text-white/70">{fallback.italic}</em>
       {fallback.after}
     </>
@@ -153,7 +159,8 @@ export default function StatsSection({
                     style={
                       {
                         height: "auto",
-                        width: "auto",
+                        // +8px for the 4px border on each side (border-box sizing).
+                        width: `${Math.round(pill.src.width * PILL_SCALE) + 8}px`,
                         zIndex: pill.zIndex ?? 1,
                         "--pill-rotate": `${pill.rotate ?? 0}deg`,
                         "--pill-left": pill.left,
@@ -166,15 +173,15 @@ export default function StatsSection({
                 ))}
 
                 <p
-                  className="relative z-0 text-white/50 font-normal leading-none tracking-[-0.05em]"
-                  style={{ fontSize: "clamp(56.89px, 7vw, 106.67px)" }}
+                  className="stat-number relative z-0 text-white/50 font-medium leading-none tracking-[-0.05em]"
+                  style={{ fontSize: "clamp(64px, 8.5vw, 128px)" }}
                 >
                   {value}
                 </p>
               </div>
 
               <p
-                className="text-white font-medium leading-[1.45] mt-4 lg:mt-5 max-w-[280px]"
+                className="text-white font-medium leading-[1.45] mt-4 lg:mt-5"
                 style={{ fontSize: "clamp(18px, 1.15vw, 18px)", letterSpacing: "-0.03em" }}
               >
                 {renderDescription(description, fallback)}

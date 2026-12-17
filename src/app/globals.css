@@ -139,7 +139,7 @@
   .stat-figure {
     display: block;
     width: 100%;
-    padding-top: 84px;
+    padding-top: 100px;
   }
 
   .stat-pill {
@@ -148,9 +148,37 @@
   }
 }
 
+.stat-number {
+  transition: color 0.4s ease;
+}
+
+/* Small laptops: the three columns are narrower, so shrink the copy to keep it on two lines. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .stat-block > p {
+    font-size: 16px !important;
+  }
+}
+
+/* Narrow phones: same idea. */
+@media (max-width: 374.98px) {
+  .stat-block > p {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .stat-block > p {
+    font-size: 15px !important;
+  }
+}
+
 @media (hover: hover) {
   .stat-block:hover .stat-pill {
     transform: rotate(calc(var(--pill-rotate, 0deg) * -1));
+  }
+
+  .stat-block:hover .stat-number {
+    color: #fff;
   }
 }
 
