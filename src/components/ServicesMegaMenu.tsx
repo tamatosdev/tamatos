@@ -101,7 +101,7 @@ export default function ServicesMegaMenu({ megaMenu, onNavigate }: ServicesMegaM
 
               return (
                 <div
-                  key={category.label}
+                  key={`${index}-${category.label}`}
                   onMouseEnter={() => setActiveIndex(index)}
                   className="flex w-full items-center justify-start gap-4 rounded-[12px] px-5 py-3.5 text-left text-[18px] font-medium leading-none tracking-[-0.05em] transition-[background-color,color] duration-300 ease-out"
                   style={{
@@ -136,13 +136,15 @@ export default function ServicesMegaMenu({ megaMenu, onNavigate }: ServicesMegaM
           </div>
         </div>
 
-        {/* Links — column-first layout */}
+        {/* Links — column-first layout. Keyed by category so switching tabs remounts the list,
+            and items keyed by position: two CMS items with the same label/link (e.g. a duplicated
+            entry in Studio) gave React duplicate keys, leaving stale items behind on each hover. */}
         <div className="p-6">
-          <div className="flex gap-8">
+          <div key={activeIndex} className="flex gap-8">
             <div className="flex min-w-0 flex-1 flex-col gap-8">
-              {columnOne.map((item) => (
+              {columnOne.map((item, index) => (
                 <MenuItemLink
-                  key={`${activeCategory.label}-${item.label}-${item.href}`}
+                  key={`one-${index}`}
                   item={item}
                   activeColor={activeColor}
                   onNavigate={onNavigate}
@@ -151,9 +153,9 @@ export default function ServicesMegaMenu({ megaMenu, onNavigate }: ServicesMegaM
             </div>
             {columnTwo.length > 0 && (
               <div className="flex min-w-0 flex-1 flex-col gap-8">
-                {columnTwo.map((item) => (
+                {columnTwo.map((item, index) => (
                   <MenuItemLink
-                    key={`${activeCategory.label}-${item.label}-${item.href}`}
+                    key={`two-${index}`}
                     item={item}
                     activeColor={activeColor}
                     onNavigate={onNavigate}

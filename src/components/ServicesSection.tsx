@@ -23,7 +23,8 @@ const defaultServices = [
     category: "Digital",
     description: "Work that gets your business seen by the right people.",
     bg: "#FFFFFF1A",
-    hoverBg: "#03E4AC",
+    // Matches the services mega menu: Digital green, Design teal.
+    hoverBg: "#9DF560",
     href: "/services/digital",
     items: [
       "Social Media Marketing",
@@ -38,7 +39,7 @@ const defaultServices = [
     category: "Design",
     description: "Identities that give businesses something to be remembered by.",
     bg: "#FFFFFF1A",
-    hoverBg: "#9DF560",
+    hoverBg: "#03E4AC",
     href: "/services/design",
     items: [
       "Website UX/UI Design",

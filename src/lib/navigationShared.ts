@@ -84,9 +84,15 @@ export const defaultSiteNavigation: SiteNavigation = {
           hoverColor: '#9DF560',
           href: '/services/digital',
           items: [
+            // Same order and names as the home page "What We Do" Digital list.
             {
               label: 'Social Media Marketing',
               subtext: 'Grow your social presence',
+              href: '/services/digital',
+            },
+            {
+              label: 'Search Engine Optimization',
+              subtext: 'Boost search visibility',
               href: '/services/digital',
             },
             {
@@ -100,18 +106,13 @@ export const defaultSiteNavigation: SiteNavigation = {
               href: '/services/digital',
             },
             {
+              label: 'Content Creation & Strategy',
+              subtext: 'Content that drives results',
+              href: '/services/digital',
+            },
+            {
               label: 'Analytics & Growth Optimization',
               subtext: 'Turn data into growth',
-              href: '/services/digital',
-            },
-            {
-              label: 'Search Engine Optimization',
-              subtext: 'Boost search visibility',
-              href: '/services/digital',
-            },
-            {
-              label: 'Content Strategy & Production',
-              subtext: 'Content that drives results',
               href: '/services/digital',
             },
           ],
@@ -122,33 +123,33 @@ export const defaultSiteNavigation: SiteNavigation = {
           href: '/services/design',
           items: [
             {
-              label: 'UI/UX Design',
-              subtext: 'Experiences users love',
+              label: 'Website UX/UI Design',
+              subtext: 'Make your brand stand out online',
               href: '/services/design',
             },
             {
-              label: 'Web Design',
-              subtext: 'Beautiful, conversion-focused sites',
+              label: 'Mobile App Design',
+              subtext: 'Craft engaging user experiences',
+              href: '/services/design',
+            },
+            {
+              label: 'Branding Strategy',
+              subtext: 'Define a clear brand direction',
               href: '/services/design',
             },
             {
               label: 'Brand Identity',
-              subtext: 'Visual systems that stand out',
+              subtext: 'Build a visual identity',
               href: '/services/design',
             },
             {
-              label: 'Logo Design',
-              subtext: 'Memorable brand marks',
+              label: 'Print & Marketing Collateral',
+              subtext: 'Create impactful marketing materials',
               href: '/services/design',
             },
             {
               label: 'Pitch Deck Design',
-              subtext: 'Presentations that persuade',
-              href: '/services/design',
-            },
-            {
-              label: 'Website Redesign',
-              subtext: 'Refresh and elevate your site',
+              subtext: 'Present your ideas with impact',
               href: '/services/design',
             },
           ],

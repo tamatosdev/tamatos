@@ -421,7 +421,7 @@ export default function Header({ navigation = defaultSiteNavigation }: HeaderPro
                           const color = categoryAccentColor(category.label, category.hoverColor);
                           return (
                             <button
-                              key={category.label}
+                              key={`${index}-${category.label}`}
                               type="button"
                               onClick={() => setMobileMegaCategory(index)}
                               className="rounded-full px-3.5 py-1.5 text-[12px] font-medium tracking-[-0.02em] transition-colors duration-200"
@@ -456,10 +456,14 @@ export default function Header({ navigation = defaultSiteNavigation }: HeaderPro
                         </Link>
                       )}
 
-                      <div className="flex flex-col gap-0.5 rounded-[14px] bg-white/[0.03] p-1.5">
-                        {activeCategory?.items.map((item) => (
+                      {/* Keyed by tab and position: duplicate CMS labels must not share a React key. */}
+                      <div
+                        key={mobileMegaCategory}
+                        className="flex flex-col gap-0.5 rounded-[14px] bg-white/[0.03] p-1.5"
+                      >
+                        {activeCategory?.items.map((item, index) => (
                           <Link
-                            key={`${activeCategory.label}-${item.label}`}
+                            key={index}
                             href={item.href}
                             target={item.openInNewTab ? "_blank" : undefined}
                             rel={item.openInNewTab ? "noopener noreferrer" : undefined}
