@@ -65,7 +65,7 @@ export default function DevelopmentFaqSection({ faqs = defaultFaqs }: { faqs?: F
       <div className="container relative">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 xl:gap-24">
           <h2
-            className="font-medium leading-[1.12] tracking-[-0.04em] text-white"
+            className="font-medium leading-[1.12] tracking-[-0.04em] text-white lg:sticky lg:top-32 lg:self-start"
             style={{ fontSize: "clamp(26px, 4vw, 50.06px)" }}
           >
             Frequently{" "}
