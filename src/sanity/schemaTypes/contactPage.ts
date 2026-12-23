@@ -200,7 +200,7 @@ export const contactPage = defineType({
       rows: 3,
       group: 'form',
       initialValue:
-        'I agree to be contacted by team Tamatos, regarding my inquiry. I understand I can reached out at any time.',
+        'I agree to be contacted by team Tamatos, regarding my inquiry. I understand I can be reach out at any time.',
     }),
     defineField({
       name: 'budgetLabel',

@@ -1,6 +1,14 @@
 import { sanityClient } from '@/sanity/lib/client'
 import { siteNavigationQuery } from '@/sanity/queries/navigation'
-import { isLivePath, serviceCategoryPath, sortByServiceCategoryOrder } from '@/lib/routes'
+import {
+  isLivePath,
+  normalizePath,
+  serviceCategoryPath,
+  servicePagePath,
+  sortByServiceCategoryOrder,
+  type ServiceLinks,
+} from '@/lib/routes'
+import { getServiceLinks } from '@/lib/developmentServices'
 import {
   defaultSiteNavigation,
   navItemHasMegaMenu,
@@ -10,8 +18,22 @@ import {
 
 export * from '@/lib/navigationShared'
 
+/**
+ * A specific page set in Studio wins. Items that only point at their category (or at a dead link)
+ * open the service's own page when it has one, else the category page.
+ */
+function menuItemHref(
+  links: ServiceLinks,
+  label: string,
+  href: string | undefined,
+  categoryHref: string
+) {
+  if (href && isLivePath(href) && normalizePath(href) !== normalizePath(categoryHref)) return href
+  return servicePagePath(links, label) ?? categoryHref
+}
+
 /** Fill missing mega-menu category hrefs and remap dead item links to live category pages. */
-function withSafeNavigationLinks(items: NavItem[]): NavItem[] {
+function withSafeNavigationLinks(items: NavItem[], links: ServiceLinks): NavItem[] {
   const defaultServices = defaultSiteNavigation.items?.find(
     (item) => item.label === 'Services' && navItemHasMegaMenu(item)
   )
@@ -42,7 +64,7 @@ function withSafeNavigationLinks(items: NavItem[]): NavItem[] {
               href: categoryHref,
               items: (category.items ?? []).map((menuItem) => ({
                 ...menuItem,
-                href: isLivePath(menuItem.href) ? menuItem.href : categoryHref,
+                href: menuItemHref(links, menuItem.label, menuItem.href, categoryHref),
               })),
             }
           }),
@@ -79,10 +101,13 @@ function withSafeNavigationLinks(items: NavItem[]): NavItem[] {
 
 export async function getSiteNavigation(): Promise<SiteNavigation> {
   try {
-    const data = await sanityClient.fetch<SiteNavigation | null>(siteNavigationQuery)
+    const [data, links] = await Promise.all([
+      sanityClient.fetch<SiteNavigation | null>(siteNavigationQuery),
+      getServiceLinks(),
+    ])
     if (!data?.items?.length) return defaultSiteNavigation
     return {
-      items: withSafeNavigationLinks(data.items),
+      items: withSafeNavigationLinks(data.items, links),
       contactButton: data.contactButton ?? defaultSiteNavigation.contactButton,
     }
   } catch (error) {

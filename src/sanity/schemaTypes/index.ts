@@ -2,6 +2,7 @@ import { post } from './post'
 import { author } from './author'
 import { category } from './category'
 import { tag } from './tag'
+import { developmentService, styledText } from './developmentService'
 import { blockContent } from './blockContent'
 import { link } from './objects/link'
 import { imageWithAlt } from './objects/imageWithAlt'
@@ -59,6 +60,7 @@ import {
 export const schemaTypes = [
   // Shared objects
   blockContent,
+  styledText,
   link,
   imageWithAlt,
 
@@ -110,6 +112,7 @@ export const schemaTypes = [
   digitalPage,
   designPage,
   developmentPage,
+  developmentService,
   portfolio,
   portfolioServiceTag,
   portfolioIndustryTag,

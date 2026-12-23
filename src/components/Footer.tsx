@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { servicePagePath, type ServiceLinks } from "@/lib/routes";
 import Logo from "@/assets/Logo.svg";
 import Clutch50Badge from "@/assets/clutch-50.png";
 import KlaviyoBadge from "@/assets/klaviyo-bedge.png";
@@ -106,7 +107,7 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-export default function Footer() {
+export default function Footer({ serviceLinks }: { serviceLinks: ServiceLinks }) {
   return (
     <footer className="relative overflow-hidden" style={{ background: "#ffffff0a", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
       {/* Shade 1 — left */}
@@ -172,7 +173,7 @@ export default function Footer() {
                   {col.links.map((link) => (
                     <li key={link.label}>
                       <Link
-                        href={link.href}
+                        href={servicePagePath(serviceLinks, link.label) ?? link.href}
                         className="text-white/70 hover:text-white transition-colors duration-200 font-normal"
                         style={{ fontSize: "clamp(18px, 1vw, 18px)", letterSpacing: "-0.05em", lineHeight: "1.8" }}
                       >

@@ -7,7 +7,7 @@ import brandStrategyIcon from "@/assets/Brand Strategy icon.png";
 import brandIdentityIcon from "@/assets/Brand Identity.png";
 import logoDesignIcon from "@/assets/logo Design.png";
 import socialMediaDesignIcon from "@/assets/Social Media Design.png";
-import printMarketingIcon from "@/assets/Print & Marketing Collateral.png";
+import printMarketingIcon from "@/assets/print-marketing-collateral.png";
 import pitchDeckIcon from "@/assets/Pitch Deck Design.png";
 import greenArrow from "@/assets/green-arrow.svg";
 

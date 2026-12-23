@@ -13,6 +13,7 @@ import DevelopmentQuoteCtaSection from "@/components/DevelopmentQuoteCtaSection"
 import DevelopmentTechMarqueeSection from "@/components/DevelopmentTechMarqueeSection";
 import Industries from "@/components/Industries";
 import JsonLd from "@/components/JsonLd";
+import { getServiceLinks } from "@/lib/developmentServices";
 import { getHomePage } from "@/lib/home";
 import { getPageSeo } from "@/lib/pageSeo";
 import { buildJsonLd, buildPageMetadata, mergeSeo } from "@/lib/seo";
@@ -49,8 +50,9 @@ const softFade = {
 };
 
 export default async function DevelopmentPage() {
-  const [home, seo] = await Promise.all([
+  const [home, links, seo] = await Promise.all([
     getHomePage(),
+    getServiceLinks(),
     getPageSeo("developmentPage"),
   ]);
   const jsonLd = buildJsonLd(
@@ -198,7 +200,7 @@ export default async function DevelopmentPage() {
           <DevelopmentChallengesSection />
           <DevelopmentGoalsSection />
           <DevelopmentGoalsCtaSection />
-          <DevelopmentMarketingSolutionsSection />
+          <DevelopmentMarketingSolutionsSection links={links} />
           <DevelopmentProcessSection />
           <DevelopmentClientLogosSection />
           <DevelopmentFeaturedProjectsSection />

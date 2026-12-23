@@ -2,33 +2,37 @@
 
 import { useState } from "react";
 
-const cards = [
+type DifferenceCard = { title: string; description: string };
+
+const defaultCards: DifferenceCard[] = [
   {
-    number: "01",
     title: "Business-first thinking",
     description:
       "Every technical decision starts with your business objectives—not just technical requirements.",
   },
   {
-    number: "02",
     title: "Technology with purpose",
     description:
       "We recommend technologies that solve real business problems—not simply because they're trending.",
   },
   {
-    number: "03",
     title: "Built to scale",
     description: "Every digital product is designed to evolve alongside your business.",
   },
   {
-    number: "04",
     title: "AI-enhanced development",
     description:
       "We leverage AI where it creates genuine value, accelerating workflows, improving efficiency, and enhancing user experiences.",
   },
 ];
 
-export default function DevelopmentDifferenceSection() {
+export default function DevelopmentDifferenceSection({
+  intro = "We Don't Just Design Brands. We Build Businesses People Believe In.",
+  cards = defaultCards,
+}: {
+  intro?: string;
+  cards?: DifferenceCard[];
+}) {
   const [active, setActive] = useState(0);
 
   return (
@@ -44,7 +48,7 @@ export default function DevelopmentDifferenceSection() {
             <span className="text-white/45">.</span>
           </h2>
           <p className="mt-5 text-[18px] leading-[1.5] tracking-[-0.02em] text-white/55 lg:text-[17.78px]">
-            We Don&apos;t Just Design Brands. We Build Businesses People Believe In.
+            {intro}
           </p>
         </div>
 
@@ -57,7 +61,7 @@ export default function DevelopmentDifferenceSection() {
 
             return (
               <button
-                key={card.number}
+                key={card.title}
                 type="button"
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
@@ -85,7 +89,7 @@ export default function DevelopmentDifferenceSection() {
                     }`}
                     style={{ fontSize: "clamp(56.89px, 7vw, 99.56px)" }}
                   >
-                    {card.number}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <p

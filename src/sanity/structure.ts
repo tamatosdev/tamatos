@@ -30,6 +30,7 @@ const hiddenTypes = [
   "digitalPage",
   "designPage",
   "developmentPage",
+  "developmentService",
   "siteNavigation",
   "portfolio",
   "portfolioServiceTag",
@@ -92,11 +93,11 @@ export const structure: StructureResolver = (S, context) =>
       }),
 
       S.listItem()
-        .title("Service Pages (SEO)")
+        .title("Services")
         .icon(Layers)
         .child(
           S.list()
-            .title("Service Pages")
+            .title("Services")
             .items([
               seoSingleton(S, {
                 title: "Digital",
@@ -110,12 +111,37 @@ export const structure: StructureResolver = (S, context) =>
                 documentId: "designPage",
                 icon: PenTool,
               }),
-              seoSingleton(S, {
-                title: "Development",
-                schemaType: "developmentPage",
-                documentId: "developmentPage",
-                icon: Code2,
-              }),
+              S.listItem()
+                .title("Development")
+                .icon(Code2)
+                .child(
+                  S.list()
+                    .title("Development")
+                    .items([
+                      seoSingleton(S, {
+                        title: "Main page (SEO)",
+                        schemaType: "developmentPage",
+                        documentId: "developmentPage",
+                        icon: Search,
+                      }),
+                      S.divider(),
+                      S.listItem()
+                        .title("Inner Pages")
+                        .icon(FileText)
+                        .child(S.documentTypeList("developmentService").title("Inner Pages")),
+                      S.listItem()
+                        .title("Add Inner Page")
+                        .icon(Plus)
+                        .id("add-development-service")
+                        .child(() =>
+                          S.document()
+                            .schemaType("developmentService")
+                            .documentId(crypto.randomUUID())
+                            .initialValueTemplate("developmentService")
+                            .title("New Inner Page")
+                        ),
+                    ])
+                ),
             ])
         ),
 

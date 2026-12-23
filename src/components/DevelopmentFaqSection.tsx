@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 
-const faqs = [
+type Faq = { question: string; answer: string };
+
+const defaultFaqs: Faq[] = [
   {
     question: "What types of digital products do you build?",
     answer:
@@ -55,7 +57,7 @@ function FaqToggleIcon({ open }: { open: boolean }) {
   );
 }
 
-export default function DevelopmentFaqSection() {
+export default function DevelopmentFaqSection({ faqs = defaultFaqs }: { faqs?: Faq[] }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (

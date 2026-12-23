@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/blog";
+import { DEVELOPMENT_PATH, getDevelopmentServiceList } from "@/lib/developmentServices";
 import { getPortfolioSlugs } from "@/lib/portfolio";
 import { SITE_URL } from "@/lib/site";
 
@@ -7,7 +8,11 @@ import { SITE_URL } from "@/lib/site";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, portfolioSlugs] = await Promise.all([getPosts(), getPortfolioSlugs()]);
+  const [posts, portfolioSlugs, services] = await Promise.all([
+    getPosts(),
+    getPortfolioSlugs(),
+    getDevelopmentServiceList(),
+  ]);
   const lastModified = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -17,6 +22,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "monthly", priority: 0.7 },
   { url: `${SITE_URL}/work`, lastModified, changeFrequency: "weekly", priority: 0.8 },
   { url: `${SITE_URL}/services/development`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+  ...services.map(({ slug }) => ({
+    url: `${SITE_URL}${DEVELOPMENT_PATH}/${slug}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  })),
   { url: `${SITE_URL}/services/digital`, lastModified, changeFrequency: "monthly", priority: 0.8 },
   { url: `${SITE_URL}/services/design`, lastModified, changeFrequency: "monthly", priority: 0.8 },
   ];

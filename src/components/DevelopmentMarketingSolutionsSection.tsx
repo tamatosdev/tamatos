@@ -12,6 +12,7 @@ import customerPortalIcon from "@/assets/customer-portal.png";
 import odooIcon from "@/assets/odoo.png";
 import apiSystemIcon from "@/assets/api-system.png";
 import aliWorkflowIcon from "@/assets/ali-workflow.png";
+import { servicePagePath, type ServiceLinks } from "@/lib/routes";
 import orangeArrow from "@/assets/orange-arrow.svg";
 
 type DevelopmentService = {
@@ -93,7 +94,7 @@ const hoverGlowAt = [
   "0% 0%", // bottom-right
 ] as const;
 
-export default function DevelopmentMarketingSolutionsSection() {
+export default function DevelopmentMarketingSolutionsSection({ links }: { links: ServiceLinks }) {
   return (
     <section className="relative overflow-x-clip py-20 lg:py-28">
       <div
@@ -149,7 +150,7 @@ export default function DevelopmentMarketingSolutionsSection() {
                 </p>
 
                 <Link
-                  href="/contact"
+                  href={servicePagePath(links, service.title) ?? "/contact"}
                   className="mt-6 inline-flex items-center gap-3 text-[18px] font-medium leading-none tracking-[-0.03em] text-white transition-colors duration-300 hover:text-white/80"
                 >
                   Learn More

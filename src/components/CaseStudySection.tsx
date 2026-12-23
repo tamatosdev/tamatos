@@ -26,7 +26,7 @@ const pillStyle: React.CSSProperties = {
   border: "1px solid rgba(255,255,255,0.15)",
 };
 
-type CaseStudy = {
+export type CaseStudy = {
   pills: { label?: string; flag?: StaticImageData | string; flagAlt?: string }[];
   heading: string;
   paragraphs: string[];
@@ -127,13 +127,16 @@ function StudyImage({ src, alt, className }: { src: StaticImageData | string; al
 
 export default function CaseStudySection({
   items,
+  studies,
   className = "",
 }: {
   items?: CaseStudyData[];
+  /** Projects written in code; used instead of the CMS items. */
+  studies?: CaseStudy[];
   className?: string;
 }) {
   const caseStudies =
-    items?.length ? mapCmsCaseStudies(items) : defaultCaseStudies;
+    studies ?? (items?.length ? mapCmsCaseStudies(items) : defaultCaseStudies);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const prevStudy = () => setActiveIndex((prev) => (prev - 1 + caseStudies.length) % caseStudies.length);
@@ -165,13 +168,17 @@ export default function CaseStudySection({
             )}
           </div>
           <h2 className="text-white font-medium leading-[1.2]" style={{ fontSize: "17.78px", letterSpacing: "-0.04em" }}>{cs.heading}</h2>
-          <div className="w-full h-px" style={{ background: "rgba(255,255,255,0.15)" }} />
-          <div>
-            <p className="text-white/60 font-normal leading-relaxed line-clamp-4" style={{ fontSize: "18px", letterSpacing: "-0.03em" }}>
-              {cs.paragraphs.join(" ")}
-            </p>
-            <span className="text-white/80 font-medium text-[18px] cursor-pointer">Read More</span>
-          </div>
+          {cs.paragraphs.length > 0 && (
+            <>
+              <div className="w-full h-px" style={{ background: "rgba(255,255,255,0.15)" }} />
+              <div>
+                <p className="text-white/60 font-normal leading-relaxed line-clamp-4" style={{ fontSize: "18px", letterSpacing: "-0.03em" }}>
+                  {cs.paragraphs.join(" ")}
+                </p>
+                <span className="text-white/80 font-medium text-[18px] cursor-pointer">Read More</span>
+              </div>
+            </>
+          )}
         </div>
         <div className="flex items-center gap-3 pt-2">
           <button onClick={prevStudy} className="w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10 transition-colors">
@@ -201,7 +208,9 @@ export default function CaseStudySection({
                 )}
               </div>
               <h2 className="text-white font-medium leading-[1.2]" style={{ fontSize: "clamp(17.78px, 2vw, 32px)", letterSpacing: "-0.04em" }}>{study.heading}</h2>
-              <div className="w-full h-px" style={{ background: "rgba(255,255,255,0.15)" }} />
+              {study.paragraphs.length > 0 && (
+                <div className="w-full h-px" style={{ background: "rgba(255,255,255,0.15)" }} />
+              )}
               <div className="flex flex-col gap-5">
                 {study.paragraphs.map((p, i) => (
                   <p key={i} className="text-white/60 font-normal leading-relaxed" style={{ fontSize: "clamp(18px, 1.3vw, 18px)", letterSpacing: "-0.03em" }}>{p}</p>

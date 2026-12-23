@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ServicesData } from "@/lib/home";
-import { isLivePath } from "@/lib/routes";
+import { getServiceLinks } from "@/lib/developmentServices";
+import { isLivePath, servicePagePath } from "@/lib/routes";
 
 const defaultServices = [
   {
@@ -52,15 +53,17 @@ const defaultServices = [
   },
 ];
 
-export default function ServicesSection({ data }: { data?: ServicesData }) {
+export default async function ServicesSection({ data }: { data?: ServicesData }) {
   const titleLine1 = data?.titleLine1 ?? "What";
   const titleEmphasis = data?.titleEmphasis ?? "We";
   const titleLine2 = (data?.titleLine2 ?? "Do").replace(/\.$/, "");
 
+  const links = await getServiceLinks();
+
   // Screenshot-accurate service cards (order + copy)
   const services = defaultServices.map((s) => ({
     ...s,
-    items: s.items.map((label) => ({ label, href: s.href })),
+    items: s.items.map((label) => ({ label, href: servicePagePath(links, label) ?? s.href })),
   }));
 
   return (

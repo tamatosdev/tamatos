@@ -175,7 +175,7 @@ export default function ContactForm({ content }: { content?: ContactFormContent 
   const projectSubmitLabel = content?.projectSubmitLabel ?? "Submit";
   const consentText =
     content?.consentText ??
-    "I agree to be contacted by team Tamatos, regarding my inquiry. I understand I can reached out at any time.";
+    "I agree to be contacted by team Tamatos, regarding my inquiry. I understand I can be reach out at any time.";
   const budgetLabel = content?.budgetLabel ?? "What is your budget?";
   const budgetOptions =
     content?.budgetOptions?.filter(Boolean).length

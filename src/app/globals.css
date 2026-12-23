@@ -572,5 +572,11 @@ body {
   height: 0;
 }
 
-
-
+/* Inner service pages: location cards sit 3 + 2 and centre the last row. */
+.service-location { width: 100%; }
+@media (min-width: 640px) {
+  .service-location { width: calc((100% - 1.25rem) / 2); }
+}
+@media (min-width: 1024px) {
+  .service-location { width: calc((100% - 2.5rem) / 3); max-width: 400px; }
+}

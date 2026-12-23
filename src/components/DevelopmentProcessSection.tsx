@@ -5,7 +5,7 @@ import type { StaticImageData } from "next/image";
 import analyzeIcon from "@/assets/analyze.png";
 import architectIcon from "@/assets/Architect.png";
 import developIcon from "@/assets/Develop.png";
-import testDeployIcon from "@/assets/Test & Deploy.png";
+import testDeployIcon from "@/assets/test-deploy.png";
 import improveIcon from "@/assets/Improve.png";
 import tIcon from "@/assets/t-icon.png";
 

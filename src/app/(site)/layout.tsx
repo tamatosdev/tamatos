@@ -4,6 +4,7 @@ import AosProvider from "@/components/AosProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FaviconAnimator from "@/components/FaviconAnimator";
+import { getServiceLinks } from "@/lib/developmentServices";
 import { getSiteNavigation } from "@/lib/navigation";
 
 const GA_MEASUREMENT_ID = "G-0BL6G014K9";
@@ -14,7 +15,7 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const navigation = await getSiteNavigation();
+  const [navigation, serviceLinks] = await Promise.all([getSiteNavigation(), getServiceLinks()]);
 
   return (
     <>
@@ -45,7 +46,7 @@ export default async function SiteLayout({
         <AosProvider>
           <Header navigation={navigation} />
           {children}
-          <Footer />
+          <Footer serviceLinks={serviceLinks} />
         </AosProvider>
       </LenisProvider>
     </>

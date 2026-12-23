@@ -22,8 +22,22 @@ export function isLivePath(href?: string | null): boolean {
   if (!path) return false;
   if (LIVE_PATHS.has(path)) return true;
   if (path.startsWith("/blog/") && path !== "/blog/") return true;
+  if (path.startsWith("/services/development/")) return true;
   if (path.startsWith("/work/") && path !== "/work/") return true;
   return false;
+}
+
+/** Services with their own page in Sanity: serviceLinkKey(name) → path. */
+export type ServiceLinks = Record<string, string>;
+
+/** "E-Commerce Solutions" and "Ecommerce solution" are the same service. */
+export function serviceLinkKey(label?: string | null): string {
+  return (label ?? "").toLowerCase().replace(/[^a-z0-9]/g, "").replace(/s$/, "");
+}
+
+/** A service's own page, or undefined while it only has its category page. */
+export function servicePagePath(links: ServiceLinks, label?: string | null): string | undefined {
+  return links[serviceLinkKey(label)];
 }
 
 /** Map a service category label to its live page. */
