@@ -7,6 +7,7 @@ import type {
   ServiceLink,
   ServicePageContent,
 } from "@/components/service-inner/types";
+import { mapSanityPost, type SanityPost } from "@/lib/blog";
 import { serviceLinkKey, type ServiceLinks } from "@/lib/routes";
 import type { SeoData } from "@/lib/seo";
 import { sanityClient } from "@/sanity/lib/client";
@@ -73,6 +74,11 @@ type RawService = {
     items: Nullable<{ title: string; description: string; href: string }>[];
   }> | null;
   faqs?: Nullable<{ question: string; answer: string }>[] | null;
+  blog?: Nullable<{
+    title: StyledTextValue;
+    description: string;
+    posts: (SanityPost | null)[];
+  }> | null;
   finalCta?: Nullable<{
     title: StyledTextValue;
     description: string;
@@ -130,7 +136,9 @@ function project(raw: NonNullable<RawService["projects"]>[number]): CaseStudy {
 }
 
 function toContent(raw: RawService): ServicePageContent {
-  const { hero, flags, deliver, process, difference, locations, related, finalCta } = raw;
+  const { hero, flags, deliver, process, difference, locations, related, blog, finalCta } = raw;
+  // A picked post that was unpublished since comes back as null.
+  const posts = (blog?.posts ?? []).filter((post): post is SanityPost => !!post?.slug);
   const red = flagList(flags?.red);
   const green = flagList(flags?.green);
 
@@ -217,6 +225,13 @@ function toContent(raw: RawService): ServicePageContent {
     faqs: (raw.faqs ?? []).flatMap(({ question, answer }) =>
       question && answer ? [{ question, answer }] : [],
     ),
+    blog: posts.length
+      ? {
+          title: styled(blog?.title),
+          description: blog?.description ?? undefined,
+          posts: posts.map(mapSanityPost),
+        }
+      : null,
     finalCta: hasText(finalCta?.title)
       ? {
           title: styled(finalCta.title),

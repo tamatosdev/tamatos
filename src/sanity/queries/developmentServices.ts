@@ -1,4 +1,5 @@
 import { defineQuery } from "groq";
+import { postFields } from "./posts";
 
 // Same shape as a static image import, so next/image gets the real size and nothing shifts on load.
 const image = /* groq */ `
@@ -43,6 +44,7 @@ export const developmentServiceBySlugQuery = defineQuery(/* groq */ `
     locations { description, items[] { country, code, text, flag { ${image} } } },
     related { title, items[] { title, description, href } },
     faqs[] { question, answer },
+    blog { title, description, posts[]->{ ${postFields} } },
     finalCta,
     seo {
       ...,

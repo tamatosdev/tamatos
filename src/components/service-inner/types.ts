@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { StaticImageData } from "next/image";
 import type { CaseStudy } from "@/components/CaseStudySection";
+import type { BlogPost } from "@/lib/blog";
 import type { SeoData } from "@/lib/seo";
 
 export type ServiceLink = { label: string; href: string };
@@ -56,6 +57,7 @@ export type ServicePageContent = {
     items: { title: string; description: string; href: string }[];
   } | null;
   faqs: { question: string; answer: string }[];
+  blog: { title: ReactNode; description?: string; posts: BlogPost[] } | null;
   finalCta: {
     title: ReactNode;
     description?: string;

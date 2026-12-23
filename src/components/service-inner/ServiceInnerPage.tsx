@@ -10,6 +10,7 @@ import { getHomePage } from "@/lib/home";
 import blogShade from "@/assets/blog-shade-1440.webp";
 import shade4 from "@/assets/Shade-4.webp";
 import servicesShade from "@/assets/services-shade.webp";
+import ServiceBlog from "./ServiceBlog";
 import ServiceDeliver from "./ServiceDeliver";
 import ServiceFinalCta from "./ServiceFinalCta";
 import ServiceFlags from "./ServiceFlags";
@@ -115,6 +116,7 @@ export default async function ServiceInnerPage({
           {content.locations && <ServiceLocations locations={content.locations} />}
           {content.related && <ServiceRelated related={content.related} />}
           {content.faqs.length > 0 && <DevelopmentFaqSection faqs={content.faqs} />}
+          {content.blog && <ServiceBlog blog={content.blog} />}
         </div>
       </div>
 

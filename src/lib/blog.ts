@@ -47,7 +47,7 @@ export function toBlogListItem(post: BlogPost): BlogListItem {
   };
 }
 
-type SanityPost = {
+export type SanityPost = {
   _id: string;
   title: string;
   slug: string;
@@ -85,7 +85,7 @@ function portableTextToPlainText(blocks?: PortableTextBlock[]): string {
     .trim();
 }
 
-function mapSanityPost(post: SanityPost): BlogPost {
+export function mapSanityPost(post: SanityPost): BlogPost {
   const contentText = portableTextToPlainText(post.body);
 
   return {

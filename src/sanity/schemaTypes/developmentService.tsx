@@ -104,6 +104,7 @@ export const developmentService = defineType({
     { name: "locations", title: "Where we work" },
     { name: "related", title: "Related" },
     { name: "faq", title: "FAQs" },
+    { name: "blog", title: "Blogs" },
     { name: "cta", title: "Final CTA" },
     { name: "seo", title: "SEO" },
   ],
@@ -387,6 +388,31 @@ export const developmentService = defineType({
             defineField({ name: "answer", title: "Answer", type: "text", rows: 4 }),
           ],
           preview: { select: { title: "question", subtitle: "answer" } },
+        }),
+      ],
+    }),
+
+    defineField({
+      name: "blog",
+      title: "Blogs",
+      type: "object",
+      group: "blog",
+      fields: [
+        defineField({
+          name: "title",
+          title: "Heading",
+          type: "styledText",
+          description: styledHelp,
+        }),
+        defineField({ name: "description", title: "Text", type: "text", rows: 2 }),
+        defineField({
+          name: "posts",
+          title: "Blogs to show on this page",
+          type: "array",
+          description:
+            "Click Add item, search for the blog and pick it. Drag to change the order. Three fit the design; with none picked, the section is hidden.",
+          of: [defineArrayMember({ type: "reference", to: [{ type: "post" }] })],
+          validation: (rule) => rule.unique().max(6),
         }),
       ],
     }),

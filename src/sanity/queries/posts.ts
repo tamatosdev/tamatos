@@ -1,6 +1,6 @@
 import { defineQuery } from "groq";
 
-const postFields = /* groq */ `
+export const postFields = /* groq */ `
   _id,
   title,
   "slug": slug.current,
