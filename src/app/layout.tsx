@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   description: "Full Stack Digital Marketing agency in USA",
   verification: {
     google: "jESEjKNvpsOsfYMHqdQOrD2V_rUmufH3N_DLqd8oJjI",
+    // Bing Webmaster Tools
+    other: { "msvalidate.01": "17C04D940B78569C12AE568478D79E20" },
   },
   icons: {
     icon: [
